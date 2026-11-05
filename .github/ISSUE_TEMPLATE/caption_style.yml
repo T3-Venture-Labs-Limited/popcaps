@@ -1,0 +1,27 @@
+name: New caption style
+description: Propose a caption style for the built-in gallery.
+labels: [caption-style]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Styles are small JSON files in `src/popcaps/engine/presets/`. Open a pull request with yours, or describe it here.
+        Fonts must be free to redistribute (SIL Open Font License or Apache).
+  - type: input
+    id: name
+    attributes:
+      label: Style name
+    validations:
+      required: true
+  - type: textarea
+    id: look
+    attributes:
+      label: What it looks like
+      description: Font, colours, how many words at a time, how words move. A screenshot or link to an example helps.
+    validations:
+      required: true
+  - type: textarea
+    id: preset
+    attributes:
+      label: Preset JSON (optional)
+      render: json

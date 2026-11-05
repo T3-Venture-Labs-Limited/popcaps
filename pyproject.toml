@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "popcaps"
+version = "0.1.0"
+description = "Free, open-source animated captions for your videos. Submagic-style word-by-word captions for TikTok, Reels and YouTube Shorts, made on your own machine: no watermark, no credits, no limits."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.13"
+keywords = [
+  "captions", "subtitles", "auto-captions", "animated-captions", "submagic-alternative", "whisper",
+  "faster-whisper", "tiktok", "instagram-reels", "youtube-shorts", "ffmpeg", "libass", "video-editing",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+  "Environment :: Web Environment",
+]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "faster-whisper>=1.1",
+  "fonttools>=4.50",
+  "httpx>=0.28,<1",
+  # MediaPipe (face-aware placement) has no Intel Mac builds; there, captions use the style's
+  # position. onnxruntime 1.23 is the last release with Intel Mac builds.
+  "mediapipe>=0.10.20; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "onnxruntime<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "protobuf>=5.29.6",  # GHSA-7gcm-g887-7qv7
+  "numpy>=1.26",
+  "pydantic>=2.10,<3",
+  "python-multipart>=0.0.12",
+  "uvicorn[standard]>=0.34,<1",
+  "yt-dlp[default]>=2025.11.12",
+]
+
+[project.optional-dependencies]
+# CUDA libraries for GPU transcription on NVIDIA cards.
+gpu = [
+  "nvidia-cublas-cu12; sys_platform == 'linux' or sys_platform == 'win32'",
+  "nvidia-cudnn-cu12>=9,<10; sys_platform == 'linux' or sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://github.com/T3-Venture-Labs-Limited/popcaps"
+Issues = "https://github.com/T3-Venture-Labs-Limited/popcaps/issues"
+
+[project.scripts]
+popcaps = "popcaps.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+
+[tool.hatch.build]
+# The built web UI is gitignored but must ship in the wheel.
+artifacts = ["src/popcaps/web/"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/popcaps"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

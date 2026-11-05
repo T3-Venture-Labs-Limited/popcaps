@@ -1,0 +1,6 @@
+.venv
+.git
+frontend/node_modules
+src/popcaps/web
+data
+**/__pycache__

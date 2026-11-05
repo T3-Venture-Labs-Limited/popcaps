@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "@fontsource/dela-gothic-one/latin.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/atkinson-hyperlegible-mono";
+
+/*
+  popcaps: the keying stage.
+  Video is composited on key blue, the way editors key captions over a blue screen.
+  Panels are white sheets. The signature is the pop-pink block that sits behind the
+  spoken word, the same block the Boxed caption style draws.
+  Type: Dela Gothic One for display; Atkinson Hyperlegible, designed by the Braille
+  Institute for legibility, for everything you read.
+*/
+@theme {
+  --color-key: #1f35ff;
+  --color-key-deep: #1426c9;
+  --color-key-soft: #e8ebff;
+  --color-paper: #ffffff;
+  --color-mist: #f3f4f8;
+  --color-rule: #e2e4ec;
+  --color-rule-strong: #c9ccd8;
+  --color-ink: #0e0e14;
+  --color-ink-soft: #3c3d4a;
+  --color-ink-mute: #6c6e7e;
+  --color-pop: #ff3d8b;
+  --color-pop-deep: #e0206f;
+  --color-pop-soft: #ffe3ee;
+  --color-caption: #ffe14d;
+  --color-ok: #17a35b;
+  --color-bad: #e5322d;
+
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Dela Gothic One", "Atkinson Hyperlegible Next Variable", sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-mist);
+}
+
+body {
+  @apply bg-mist font-sans text-ink antialiased;
+  font-size: 15px;
+}
+
+::selection {
+  background: var(--color-pop);
+  color: white;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-key);
+    outline-offset: 2px;
+  }
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+/* The signature: a pop block behind a word. Slides between words when it moves. */
+.pop-block {
+  background: var(--color-pop);
+  color: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 0 var(--color-pop-deep);
+}
+
+/* The keying stage around the video. */
+.stage {
+  background-color: var(--color-key);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.14) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* Transparent areas, shown as the editor checkerboard. */
+.checker {
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #e6e8f0 25%, transparent 25%),
+    linear-gradient(-45deg, #e6e8f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e6e8f0 75%),
+    linear-gradient(-45deg, transparent 75%, #e6e8f0 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+}
+
+.sheet {
+  background: var(--color-paper);
+  border-radius: 18px;
+  box-shadow: 0 1px 0 rgb(14 14 20 / 0.04), 0 0 0 1px var(--color-rule);
+}
+
+.rise {
+  animation: rise 0.45s var(--ease-out) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.32s var(--ease-snap) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+input[type="range"] {
+  accent-color: var(--color-key);
+}
+
+/* JASSUB's canvas sits over the video. */
+canvas.JASSUB {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .pop-in {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

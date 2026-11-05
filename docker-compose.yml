@@ -1,0 +1,14 @@
+services:
+  popcaps:
+    build: .
+    image: popcaps
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      # Optional: AI highlights and emoji. Can also be added in the web app under Settings.
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      # Names and words to spell right, separated by commas.
+      - POPCAPS_VOCABULARY=${POPCAPS_VOCABULARY:-}
+    restart: unless-stopped

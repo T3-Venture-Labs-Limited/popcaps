@@ -1,0 +1,12 @@
+# popcaps
+
+> Free, open-source animated captions for your videos. Word-by-word captions in the style of Submagic, Captions and CapCut, for TikTok, Instagram Reels and YouTube Shorts, made on your own computer with no watermark, credits or limits.
+
+popcaps transcribes speech locally with Whisper (faster-whisper) and word-level timestamps, lays the words out as short captions, and renders them with libass. A web editor previews the exact captions the export burns in. Exports: MP4 with captions, a transparent caption overlay (ProRes 4444 .mov or VP9 .webm) for video editors, and SRT, VTT and ASS subtitle files. There is a JSON command line for scripts and AI agents.
+
+- [README](https://github.com/T3-Venture-Labs-Limited/popcaps/blob/main/README.md): features, quick start, FAQ
+- [Agent skill](https://github.com/T3-Venture-Labs-Limited/popcaps/blob/main/skills/popcaps/SKILL.md): how an AI agent captions a video with the CLI
+- [Caption styles](https://github.com/T3-Venture-Labs-Limited/popcaps/tree/main/src/popcaps/engine/presets): the built-in style presets (JSON)
+- [Codebase map](https://github.com/T3-Venture-Labs-Limited/popcaps/blob/main/AGENTS.md)
+
+Sibling projects: [clipyyy](https://github.com/T3-Venture-Labs-Limited/clipyyy) (long videos into short clips) and [shortstock](https://github.com/T3-Venture-Labs-Limited/short-stock) (scripts into stock-footage videos).
